@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import './TextWave.css'; // Assuming you have a CSS file for styles
 
 const TextWave = ({ text }) => {
@@ -14,3 +14,7 @@ const TextWave = ({ text }) => {
 };
 
 export default TextWave;
+
+TextWave.propTypes = {
+  text: PropTypes.string.isRequired,
+};
