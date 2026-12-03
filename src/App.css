@@ -40,3 +40,49 @@
 .read-the-docs {
   color: #888;
 }
+
+/* Apple Music Wrapped entry: same shape as the other links, with a moving
+   gradient border so the new interactive project stands out. */
+.wrapped-open-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: inherit;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#1a1a1a, #1a1a1a) padding-box,
+    linear-gradient(90deg, #fa2d48, #c11ec6, #7c3aed, #fa2d48) border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: wrapped-border 4s linear infinite;
+}
+.wrapped-open-button svg {
+  color: #fa2d48;
+}
+.wrapped-open-button:hover {
+  border-color: transparent;
+  background:
+    linear-gradient(#26121a, #26121a) padding-box,
+    linear-gradient(90deg, #fa2d48, #c11ec6, #7c3aed, #fa2d48) border-box;
+  background-size: 100% 100%, 300% 100%;
+}
+
+@keyframes wrapped-border {
+  to {
+    background-position: 0 0, 300% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapped-open-button {
+    animation: none;
+  }
+}
+
+.wrapped-loading {
+  position: fixed;
+  inset: 0;
+  background: #0b0b10;
+}
